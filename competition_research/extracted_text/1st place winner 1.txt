@@ -1,0 +1,14 @@
+
+--- PAGE 1 ---
+SkillForge-VR
+Immersive, AI-Powered VR TVET Trainer
+Problem: Traditional TVET is static, language-limited, and 
+difficult to scale. VR training often overwhelms beginners 
+with complex menus.
+Solution: AI-powered, voice-first VR training with adaptive 
+tutors and multilingual support (English, Hausa, Yoruba, 
+Igbo).
+Impact:
+• 40% faster skill acquisition vs traditional VR menus 
+• Accessible to 180M+ native speakers across Nigeria 
+• Scalable, safe, and cost-effective vocational training

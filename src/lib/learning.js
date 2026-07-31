@@ -109,8 +109,8 @@ function getDecisionQuality(snapshot, objectives) {
 function getChapter(snapshot, hospitalServedPct) {
   if (!snapshot?.activeScenario) {
     return {
-      title: 'Mission Briefing',
-      subtitle: 'A smart city grid is stable. Your job is to prepare before the first fault.',
+      title: 'Lab Briefing',
+      subtitle: 'A smart city grid is stable. Inspect the network before the first fault.',
       tone: 'stable'
     }
   }

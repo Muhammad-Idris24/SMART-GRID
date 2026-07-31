@@ -11,6 +11,7 @@ export function createInitialGrid() {
     frequencyHz: 60,
     alertLevel: "stable",
     activeScenario: null,
+    autoEvents: false,
     scenarioLog: [],
     actionLog: [],
     unresolvedFailures: new Map(),

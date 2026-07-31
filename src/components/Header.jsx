@@ -9,8 +9,8 @@ export default function Header() {
   return (
     <header className="h-[72px] bg-slate-950/95 border-b border-cyan-400/15 flex items-center justify-between px-5 lg:px-7">
       <div className="min-w-0">
-        <div className="text-lg lg:text-xl font-black tracking-wide text-cyan-200">GridGuard Metaverse Crisis Lab</div>
-        <div className="text-xs text-slate-400">Interactive smart-grid resilience training for IEEE Metaverse Grand Challenge</div>
+        <div className="text-lg lg:text-xl font-black tracking-wide text-cyan-200">GridGuard 3D Smart Grid Crisis Lab</div>
+        <div className="text-xs text-slate-400">Task-based EEE simulation: operate, report, progress</div>
       </div>
       <div className="hidden md:flex items-center gap-5">
         <Metric label="Stability" value={Math.round(metrics?.stabilityScore ?? 100)} tone="text-emerald-300" />

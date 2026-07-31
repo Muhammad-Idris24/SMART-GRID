@@ -1,8 +1,8 @@
-# GridGuard Metaverse Crisis Lab
+# GridGuard 3D Smart Grid Crisis Lab
 
-GridGuard is a 3D smart-grid crisis simulator built for the IEEE Metaverse Grand Challenge and suitable for an Electrical/Electronic Engineering degree-program lab. A learner acts as a grid operator during transformer failures, renewable drops, overload cascades, and critical-load emergencies.
+GridGuard is an interactive 3D learning platform for Electrical/Electronic Engineering students. A learner acts as a distribution-grid operator, receives an operational task, completes the task in a live smart-city simulation, writes an academic report, and unlocks the next lab activity.
 
-The goal is not just to look impressive. The prototype connects operator decisions to power-system concepts: stability, reserve margin, protection relays, renewable variability, demand-side management, and critical-infrastructure ethics.
+The goal is action-driven learning. Students do not just read about stability, reserve margin, renewable variability, demand-side management, protection risk, and critical-infrastructure ethics; they make operating decisions and defend them with live simulator evidence.
 
 ## Demo URL
 
@@ -37,17 +37,28 @@ npm.cmd run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Learning Platform Loop
+
+1. Read the current engineering task.
+2. Inspect the 3D grid and live telemetry.
+3. Start the crisis scenario.
+4. Operate the grid with backup dispatch, hospital priority, feeder switching, and load shedding.
+5. Watch the system respond in real time.
+6. Write an academic report using simulation evidence.
+7. Submit the report and move to the next task.
+
+The deployed app includes a student guide at `/gridguard-student-guide.md`, so the lab can be played without a presenter.
+
 ## What Makes It Stand Out
 
-- Immersive low-poly 3D smart-city grid with animated power-flow pulses.
-- Real-time simulation loop for generation, demand, feeder loading, outages, frequency, and cascading failure risk.
-- Crisis scenarios: transformer failure, solar drop, demand spike, line overload, and hospital priority drill.
-- Operator actions: dispatch backup generation, open/close feeders, shed/restore loads, and prioritize hospital service.
-- Rule-based AI guidance that recommends context-aware interventions.
-- EEE learning layer mapping live events to degree-level concepts.
-- Decision quality scoring for resilience, efficiency, learning gain, hospital service, outage, and blackout exposure.
-- Presenter demo mode for a 5-7 minute competition walkthrough.
-- Single-process deployment with REST + Server-Sent Events API.
+- Immersive low-poly 3D smart-city grid with animated glowing power-flow lines.
+- Four task-based EEE labs: stable-grid mapping, transformer-failure recovery, renewable-drop response, and cascade prevention.
+- Real-time simulation loop for generation, demand, feeder loading, outages, frequency, renewable share, carbon intensity, and cascading failure risk.
+- Operator controls that create visible consequences rather than passive information screens.
+- Academic report submission for every task, with downloadable markdown evidence.
+- Rule-based mentor guidance that reacts to current grid state.
+- Decision feedback for resilience, efficiency, learning gain, hospital service, outage, and blackout exposure.
+- Browser-only production runtime for Vercel deployment, with optional local Node API runtime for deeper demos.
 
 ## Core Scripts
 
@@ -110,7 +121,7 @@ Set `PORT` if your host assigns a dynamic port.
 ```text
 src/
   components/       React + Three.js scene and operator UI
-  lib/              learning and scoring presentation helpers
+  lib/              task flow, learning, and scoring helpers
   store/            Zustand simulation state bridge
 server/
   index.js          single-process API and static server
@@ -122,10 +133,10 @@ client/             production build output
 
 ## Suggested 5-7 Minute Demo Flow
 
-1. Show the stable city and explain the EEE learning outcomes.
-2. Trigger transformer failure.
-3. Observe frequency, outage, feeder color changes, and AI guidance.
-4. Dispatch backup generation.
-5. Prioritize hospital service and explain critical-load ethics.
-6. Shed industrial load to prevent uncontrolled blackout.
-7. Debrief the decision quality and learning gain metrics.
+1. Open Task 2: Recover from Transformer Failure.
+2. Start the task and let the transformer fault disturb the grid.
+3. Inspect the failed or stressed feeder in the 3D scene.
+4. Dispatch backup generation and prioritize the hospital.
+5. Shed non-critical load if the system remains constrained.
+6. Show hospital service, outage, and frequency recovering.
+7. Submit the academic report and unlock the next task.

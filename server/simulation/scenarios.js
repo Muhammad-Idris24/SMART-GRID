@@ -39,6 +39,7 @@ export class ScenarioEngine {
 
   maybeTriggerAutomatic() {
     const { grid } = this;
+    if (!grid.autoEvents) return null;
     if (grid.tick - this.lastAutomaticTick < this.cooldownTicks) return null;
 
     if (grid.tick === 6) {

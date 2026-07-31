@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { SimulationEngine } from "../server/simulation/engine.js";
+import { evaluateTask, labTasks, validateReport } from "../src/lib/taskFlow.js";
 
 test("simulation produces a complete operational snapshot", () => {
   const engine = new SimulationEngine();
@@ -73,4 +74,41 @@ test("simulation exposes sustainability and critical infrastructure metrics", ()
   assert.ok(snapshot.metrics.carbonIntensityKgMwh > 0);
   assert.ok(snapshot.metrics.emissionsKgCo2 >= 0);
   assert.ok(snapshot.metrics.unservedCriticalMw >= 0);
+});
+
+test("baseline lab does not auto-trigger a crisis before the learner starts a task", () => {
+  const engine = new SimulationEngine();
+
+  for (let index = 0; index < 8; index += 1) {
+    engine.step();
+  }
+
+  const snapshot = engine.snapshot();
+  assert.equal(snapshot.activeScenario, null);
+  assert.equal(snapshot.scenarioLog.length, 0);
+  assert.ok(snapshot.frequencyHz >= 59.7);
+});
+
+test("task reports require both operational completion and written evidence", () => {
+  const engine = new SimulationEngine();
+  const orientation = labTasks[0];
+  const shortReport = "The grid is stable.";
+  const fullReport = Array.from({ length: 82 }, (_, index) => `evidence${index}`).join(" ");
+
+  assert.equal(validateReport(shortReport), false);
+  assert.equal(validateReport(fullReport), true);
+
+  const incomplete = evaluateTask(orientation, engine.snapshot(), {
+    hasSelectedAsset: false,
+    hasStartedTask: false,
+    reportText: fullReport
+  });
+  const complete = evaluateTask(orientation, engine.snapshot(), {
+    hasSelectedAsset: true,
+    hasStartedTask: true,
+    reportText: fullReport
+  });
+
+  assert.equal(incomplete.canSubmit, false);
+  assert.equal(complete.canSubmit, true);
 });

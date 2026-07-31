@@ -7,7 +7,6 @@ export default function MissionOverlay() {
   const snapshot = useGridStore((state) => state.snapshot)
   const triggerScenario = useGridStore((state) => state.triggerScenario)
   const applyAction = useGridStore((state) => state.applyAction)
-  const setDemoMode = useGridStore((state) => state.setDemoMode)
 
   if (!snapshot) return null
 
@@ -19,7 +18,7 @@ export default function MissionOverlay() {
       <section className={`pointer-events-auto rounded-md border bg-slate-950/78 p-2.5 shadow-2xl backdrop-blur-md ${chapterBorder(learning.chapter.tone)}`}>
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-cyan-300">Mission HUD</div>
+            <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-cyan-300">Lab HUD</div>
             <h1 className="mt-0.5 truncate text-sm font-black text-slate-50">{learning.chapter.title}</h1>
             {expanded && <p className="mt-1 text-xs leading-5 text-slate-300">{learning.chapter.subtitle}</p>}
           </div>
@@ -57,18 +56,19 @@ export default function MissionOverlay() {
         )}
 
         <div className="mt-2 grid grid-cols-[1fr_auto] gap-2">
-          <button className="control-button py-1.5 bg-cyan-500/20 text-cyan-100 hover:bg-cyan-500/30" onClick={() => primaryAction.run({ triggerScenario, applyAction })}>
-            {primaryAction.label}
-          </button>
+          {snapshot.activeScenario ? (
+            <button className="control-button py-1.5 bg-cyan-500/20 text-cyan-100 hover:bg-cyan-500/30" onClick={() => primaryAction.run({ triggerScenario, applyAction })}>
+              {primaryAction.label}
+            </button>
+          ) : (
+            <button className="control-button py-1.5 bg-cyan-500/20 text-cyan-100 hover:bg-cyan-500/30" onClick={() => setExpanded(true)}>
+              Review Objectives
+            </button>
+          )}
           <button className="control-button py-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700" onClick={() => setExpanded((value) => !value)}>
             {expanded ? 'Hide' : 'Details'}
           </button>
         </div>
-        {expanded && (
-          <button className="control-button mt-2 w-full bg-amber-500/15 text-amber-100 hover:bg-amber-500/25" onClick={() => setDemoMode(!snapshot.demoRunning)}>
-            {snapshot.demoRunning ? 'Stop Presenter Demo' : 'Run Presenter Demo'}
-          </button>
-        )}
       </section>
     </div>
   )
@@ -81,7 +81,7 @@ function getPrimaryAction(snapshot) {
 
   if (!snapshot.activeScenario) {
     return {
-      label: 'Trigger Transformer Failure',
+      label: 'Start Transformer Drill',
       run: ({ triggerScenario }) => triggerScenario('transformer_failure')
     }
   }
